@@ -16,6 +16,7 @@ public class ProductDetailsPage {
     static private final By btnAddToCart=By.xpath("//*[@id='add-to-cart']");
     static private final By btnBackToProducts=By.xpath("//*[@id='back-to-products']");
     static private final By btnRemove=By.xpath("//*[@id='remove']");
+    static private final By alterTheButtonRemoveAndAdd=By.xpath("//button[@id='remove' or @id='add-to-cart']");
     public static String getProductName()
     {
         return driver.findElement(blProductName).getText();
@@ -61,5 +62,9 @@ public class ProductDetailsPage {
         {
             return false;
         }
+    }
+    public static void alterTheButton()
+    {
+        driver.findElement(alterTheButtonRemoveAndAdd).click();
     }
 }
