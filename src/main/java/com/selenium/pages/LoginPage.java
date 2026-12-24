@@ -1,17 +1,17 @@
 package com.selenium.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 
 public class LoginPage {
 
-    static WebDriver driver;
+    private WebDriver driver;
 
-    static private By txtUsername = By.id("user-name");
-    static private By txtPassword  = By.id("password");
-    static private By btnLogin = By.id("login-button");
-    static private By lblErrorMessage=By.xpath("lblErrorMessage");
-    static private By btnErrorClose=By.xpath("//*[@id=\"login_button_container\"]/div/form/div[3]/h3/button/svg");
+    private final By txtUsername = By.id("user-name");
+    private final By txtPassword = By.id("password");
+    private final By btnLogin = By.id("login-button");
+    private final By lblErrorMessage = By.cssSelector("[data-test='error']");
 
 
     public LoginPage(WebDriver driver) {
@@ -24,19 +24,11 @@ public class LoginPage {
      public void enterPassword(String password){
         driver.findElement(txtPassword).sendKeys(password);
    }
-     public void clickLoginButton(String login){
+     public void clickLoginButton(){
         driver.findElement(btnLogin).click();
    }
-     public boolean errorMessage(String error){
-        try {
-            driver.findElement(lblErrorMessage);
-            return true;
-        }catch (Exception e) {
-            return  false;
-        }
-   }
-     public void closeErrorMessage(String close_error){
-        driver.findElement(btnErrorClose).click();
+     public String errorMessage(){
+       return driver.findElement(lblErrorMessage).getText();
    }
 
 
