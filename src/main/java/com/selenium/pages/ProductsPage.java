@@ -128,4 +128,35 @@ public class ProductsPage {
             }
         }
     }
+
+    public List<String> getProductNames() {
+
+        List<String> names = new java.util.ArrayList<>();
+
+        List<WebElement> items = driver.findElements(lblProductNames);
+
+        for (WebElement item : items) {
+            names.add(item.getText());
+        }
+
+        return names;
+    }
+
+    public List<Double> getProductPrices() {
+
+        List<Double> prices = new java.util.ArrayList<>();
+
+        List<WebElement> items = driver.findElements(lblProductPrices);
+
+        for (WebElement item : items) {
+            String price = item.getText().replace("$", "");
+            prices.add(Double.parseDouble(price));
+        }
+
+        return prices;
+    }
+
+    public boolean isCartBadgeDisplayed() {
+        return !driver.findElements(lblCartBadge).isEmpty();
+    }
 }

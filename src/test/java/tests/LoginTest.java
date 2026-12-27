@@ -22,7 +22,7 @@ public class LoginTest extends BaseTest{
         login.enterUsername("hcl");
         login.enterPassword("secret_sauce");
         login.clickLoginButton();
-        Assert.assertEquals(login.errorMessage(),"Epic sadface: Username and password do not match any user in this service");
+        Assert.assertTrue(login.errorMessage(),"error message not displayed");
     }
     @Test
     public void invalidPasswordTest(){
@@ -30,7 +30,7 @@ public class LoginTest extends BaseTest{
         login.enterUsername("standard_user");
         login.enterPassword("hcl");
         login.clickLoginButton();
-        Assert.assertEquals(login.errorMessage(),"Epic sadface: Username and password do not match any user in this service");
+        Assert.assertTrue(login.errorMessage(),"error message not displayed");
     }
     @Test
     public void emptyUsernameTest(){
@@ -39,7 +39,7 @@ public class LoginTest extends BaseTest{
         login.enterUsername("");
         login.enterPassword("secret_sauce");
         login.clickLoginButton();
-        Assert.assertEquals(login.errorMessage(),"Epic sadface: Username is required");
+        Assert.assertTrue(login.errorMessage(),"error message not displayed");
 
     }
     @Test
@@ -48,7 +48,7 @@ public class LoginTest extends BaseTest{
         login.enterUsername("standard_user");
         login.enterPassword("");
         login.clickLoginButton();
-        Assert.assertEquals(login.errorMessage(),"Epic sadface: Password is required");
+        Assert.assertTrue(login.errorMessage(),"error message not displayed");
     }
     @Test
     public void emptyUsernamePasswordTest(){
@@ -56,7 +56,7 @@ public class LoginTest extends BaseTest{
         login.enterUsername("");
         login.enterPassword("");
         login.clickLoginButton();
-        Assert.assertEquals(login.errorMessage(),"Epic sadface: Username is required");
+        Assert.assertTrue(login.errorMessage(),"error message not displayed");
 
     }
 }

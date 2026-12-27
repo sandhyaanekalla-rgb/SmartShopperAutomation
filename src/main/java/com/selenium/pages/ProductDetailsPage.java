@@ -3,7 +3,6 @@ package com.selenium.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 
 public class ProductDetailsPage {
 
@@ -31,9 +30,9 @@ public class ProductDetailsPage {
         this.driver = driver;
     }
 
-    public void getProductName() {
+    public String getProductName() {
 
-        System.out.println(driver.findElement(blProductName).getText());
+        return driver.findElement(blProductName).getText();
     }
 
     public String getProductDescription(String item_des) {
@@ -94,6 +93,13 @@ public class ProductDetailsPage {
         }
 
         return false;
+    }
+    public boolean isAddToCartButtonDisplayed() {
+        return driver.findElement(btnAddToCart).isDisplayed();
+    }
+
+    public boolean isRemoveButtonDisplayed() {
+        return driver.findElement(btnRemove).isDisplayed();
     }
 
     public void alterTheButton() {

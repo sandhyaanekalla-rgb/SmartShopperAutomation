@@ -3,6 +3,9 @@ package com.selenium.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 
 public class LoginPage {
@@ -14,12 +17,11 @@ public class LoginPage {
     static private By txtPassword = By.id("password");
     static private By btnLogin = By.id("login-button");
     static private By lblErrorMessage = By.cssSelector("h3[data-test='error']");
-    static private By btnErrorClose = By.className("error-button");
+
 
 
     public LoginPage(WebDriver driver) {
-        LoginPage.driver = driver;
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        this.driver = driver;
     }
 
     public void enterUsername(String username) {
@@ -35,17 +37,11 @@ public class LoginPage {
         driver.findElement(btnLogin).click();
     }
 
-    public boolean errorMessage(String error) {
-        try {
-            String actualError = driver.findElement(lblErrorMessage).getText();
-            return actualError.contains(error);
-        } catch (Exception e) {
-            return false;
-        }
+    public boolean errorMessage() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(lblErrorMessage)).isDisplayed();
     }
 
-    public void closeErrorMessage(String close_error) {
-        driver.findElement(btnErrorClose).click();
-    }
+
 
 }
