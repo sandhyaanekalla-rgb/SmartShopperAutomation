@@ -24,20 +24,16 @@ public class ProductDetailsTest extends BaseTest {
     @BeforeMethod
     public void setupProductDetails() {
 
-        // Login to application
         login = new LoginPage(driver);
 
         login.enterUsername("standard_user");
         login.enterPassword("secret_sauce");
         login.clickLoginButton();
 
-        // Initialize ProductsPage
         products = new ProductsPage(driver);
 
-        // Open product details page
         products.getProductDetails("Sauce Labs Backpack");
 
-        // Wait until product details page is loaded
         WebDriverWait wait =
                 new WebDriverWait(driver, Duration.ofSeconds(10));
 
@@ -45,11 +41,9 @@ public class ProductDetailsTest extends BaseTest {
                 By.cssSelector(".inventory_details_name.large_size")
         ));
 
-        // Initialize ProductDetailsPage
         productDetails = new ProductDetailsPage(driver);
     }
 
-    // PD-01: Verify product name
     @Test
     public void verifyProductName() {
 
@@ -63,7 +57,6 @@ public class ProductDetailsTest extends BaseTest {
         );
     }
 
-    // PD-02: Verify product description
     @Test
     public void verifyProductDescription() {
 
@@ -74,7 +67,6 @@ public class ProductDetailsTest extends BaseTest {
         Assert.assertFalse(description.isEmpty());
     }
 
-    // PD-03: Verify product price
     @Test
     public void verifyProductPrice() {
 
@@ -87,7 +79,6 @@ public class ProductDetailsTest extends BaseTest {
         );
     }
 
-    // PD-04: Verify add to cart
     @Test
     public void addProductToCart() {
 
@@ -101,7 +92,6 @@ public class ProductDetailsTest extends BaseTest {
         );
     }
 
-    // PD-05: Verify remove from cart
     @Test
     public void removeProductFromCart() {
 
@@ -117,7 +107,6 @@ public class ProductDetailsTest extends BaseTest {
         );
     }
 
-    // PD-06: Verify back to products navigation
     @Test
     public void backToProducts() {
 

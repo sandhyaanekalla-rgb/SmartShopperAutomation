@@ -34,7 +34,6 @@ public class ProductsTest extends BaseTest {
         );
     }
 
-    // PR-01: Verify Products page title
     @Test
     public void verifyProductsTitle() {
 
@@ -43,7 +42,6 @@ public class ProductsTest extends BaseTest {
         );
     }
 
-    // PR-02: Verify product count
     @Test
     public void verifyProductCount() {
 
@@ -52,7 +50,6 @@ public class ProductsTest extends BaseTest {
         Assert.assertEquals(names.size(), 6);
     }
 
-    // PR-03: Verify product price and description
     @Test
     public void verifyProductDetails() {
 
@@ -68,7 +65,6 @@ public class ProductsTest extends BaseTest {
         Assert.assertFalse(description.isEmpty());
     }
 
-    // PR-04: Verify A to Z sorting
     @Test
     public void verifySortingAtoZ() {
 
@@ -83,7 +79,7 @@ public class ProductsTest extends BaseTest {
         Assert.assertEquals(actualNames, expectedNames);
     }
 
-    // PR-05: Verify price sorting
+
     @Test
     public void verifySortingLowToHigh() {
 
@@ -98,7 +94,7 @@ public class ProductsTest extends BaseTest {
         Assert.assertEquals(actualPrices, expectedPrices);
     }
 
-    // PR-06: Verify add and remove cart functionality
+
     @Test
     public void verifyAddAndRemoveProduct() {
 
@@ -117,7 +113,7 @@ public class ProductsTest extends BaseTest {
         Assert.assertFalse(products.isCartBadgeDisplayed());
     }
 
-    // PR-07: Verify product details navigation
+
     @Test
     public void verifyProductDetailsNavigation() {
 
