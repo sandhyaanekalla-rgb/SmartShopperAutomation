@@ -34,12 +34,9 @@ public class ProductDetailsTest extends BaseTest {
 
         products.getProductDetails("Sauce Labs Backpack");
 
-        WebDriverWait wait =
-                new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector(".inventory_details_name.large_size")
-        ));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".inventory_details_name.large_size")));
 
         productDetails = new ProductDetailsPage(driver);
     }
@@ -49,19 +46,14 @@ public class ProductDetailsTest extends BaseTest {
 
         String expectedName = "Sauce Labs Backpack";
 
-        Assert.assertEquals(
-                productDetails.getProductDescription(expectedName)
-                        .equals("No item found"),
-                false,
-                "Product was not found"
+        Assert.assertEquals(productDetails.getProductDescription(expectedName).equals("No item found"), false, "Product was not found"
         );
     }
 
     @Test
     public void verifyProductDescription() {
 
-        String description =
-                productDetails.getProductDescription("Sauce Labs Backpack");
+        String description = productDetails.getProductDescription("Sauce Labs Backpack");
 
         Assert.assertNotEquals(description, "No item found");
         Assert.assertFalse(description.isEmpty());
@@ -70,13 +62,9 @@ public class ProductDetailsTest extends BaseTest {
     @Test
     public void verifyProductPrice() {
 
-        String price =
-                productDetails.getProductPrice("Sauce Labs Backpack");
+        String price = productDetails.getProductPrice("Sauce Labs Backpack");
 
-        Assert.assertTrue(
-                price.startsWith("$"),
-                "Product price is invalid"
-        );
+        Assert.assertTrue(price.startsWith("$"), "Product price is invalid");
     }
 
     @Test
@@ -84,12 +72,7 @@ public class ProductDetailsTest extends BaseTest {
 
         productDetails.btnClick();
 
-        Assert.assertTrue(
-                driver.findElement(
-                        By.className("shopping_cart_badge")
-                ).isDisplayed(),
-                "Product was not added to cart"
-        );
+        Assert.assertTrue(driver.findElement(By.className("shopping_cart_badge")).isDisplayed(), "Product was not added to cart");
     }
 
     @Test
@@ -99,12 +82,7 @@ public class ProductDetailsTest extends BaseTest {
 
         productDetails.clickOnRemoveBtn();
 
-        Assert.assertTrue(
-                driver.findElements(
-                        By.className("shopping_cart_badge")
-                ).isEmpty(),
-                "Product was not removed from cart"
-        );
+        Assert.assertTrue(driver.findElements(By.className("shopping_cart_badge")).isEmpty(), "Product was not removed from cart");
     }
 
     @Test
@@ -112,9 +90,6 @@ public class ProductDetailsTest extends BaseTest {
 
         productDetails.setBtnBackToProductsPage();
 
-        Assert.assertTrue(
-                driver.getCurrentUrl().contains("inventory.html"),
-                "Navigation to Products page failed"
-        );
+        Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"), "Navigation to Products page failed");
     }
 }

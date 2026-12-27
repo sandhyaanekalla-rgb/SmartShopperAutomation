@@ -28,18 +28,13 @@ public class ProductsTest extends BaseTest {
 
         products = new ProductsPage(driver);
 
-        Assert.assertTrue(
-                products.productTitle("Products"),
-                "Products page is not displayed"
-        );
+        Assert.assertTrue(products.productTitle("Products"), "Products page is not displayed");
     }
 
     @Test
     public void verifyProductsTitle() {
 
-        Assert.assertTrue(
-                products.productTitle("Products")
-        );
+        Assert.assertTrue(products.productTitle("Products"));
     }
 
     @Test
@@ -119,9 +114,6 @@ public class ProductsTest extends BaseTest {
 
         products.getProductDetails("Sauce Labs Backpack");
 
-        Assert.assertTrue(
-                driver.getCurrentUrl().contains("inventory-item.html"),
-                "Product details page was not opened"
-        );
+        Assert.assertTrue(driver.getCurrentUrl().contains("inventory-item.html"), "Product details page was not opened");
     }
 }

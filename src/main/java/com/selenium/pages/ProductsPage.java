@@ -124,7 +124,7 @@ public class ProductsPage {
                 System.out.println(item.getText());
                 item.click();
 
-                return; // Prevents StaleElementReferenceException
+                return; 
             }
         }
     }
