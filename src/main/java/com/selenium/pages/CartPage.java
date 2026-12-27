@@ -5,6 +5,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,7 +14,9 @@ public class CartPage {
    public CartPage(WebDriver driver)
    {
        this.driver=driver;
+       driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
    }
+
    private static By lblCartTitle=By.xpath("//div[contains(text(),'Swag Labs')]");
    private static By lblCartItemNames=By.className("inventory_item_name");
    private static By lblCartItemPrices=By.className("inventory_item_price");
